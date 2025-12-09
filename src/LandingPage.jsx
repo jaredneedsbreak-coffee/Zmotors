@@ -1,15 +1,63 @@
-import React from "react";
+import React, { useState } from "react";
 import Listing from "./Listing";
 import NavBar from "./components/NavBar";
+import SidePanel from "./components/SidePanel";
+import Modal from "./components/Modal";
+import BottomNavigation from "./components/BottomNavigation";
 
 const LandingPage = () => {
+	const [isSidePanelOpen, setIsSidePanelOpen] = useState(false);
+	const [isModalOpen, setIsModalOpen] = useState(false);
+	const [activeNavItem, setActiveNavItem] = useState("home");
+
+	const bottomNavItems = [
+		{ id: "home", label: "Home", icon: "🏠" },
+		{ id: "browse", label: "Browse", icon: "🔍" },
+		{ id: "menu", label: "Menu", icon: "☰" },
+		{ id: "profile", label: "Profile", icon: "👤" },
+	];
+
+	const handleBottomNavClick = (itemId) => {
+		setActiveNavItem(itemId);
+		if (itemId === "menu") {
+			setIsSidePanelOpen(true);
+		}
+	};
+
+	const modalActions = [
+		{
+			label: "Cancel",
+			variant: "secondary",
+			onClick: () => console.log("Cancel clicked"),
+		},
+		{
+			label: "Confirm",
+			variant: "primary",
+			onClick: () => console.log("Confirm clicked"),
+		},
+	];
+
 	return (
-		<div className="min-h-screen bg-gradient-to-br from-gray-900 via-blue-900 to-gray-800 text-white flex flex-col">
+		<div className="min-h-screen bg-gradient-to-br from-gray-900 via-blue-900 to-gray-800 text-white flex flex-col pb-20">
 			<header className="w-full">
 				<NavBar />
 				<div className="flex flex-col items-center justify-center py-20">
 					<h1 className="text-5xl md:text-6xl font-extrabold mb-6 text-center">Drive the Future with <span className="text-yellow-400">Zmotors</span></h1>
 					<p className="text-xl md:text-2xl mb-8 text-center max-w-2xl">Innovative. Reliable. Electric. Discover our latest models and experience the next generation of driving.</p>
+					<div className="flex gap-4 mt-4">
+						<button
+							onClick={() => setIsModalOpen(true)}
+							className="px-8 py-3 bg-yellow-400 text-gray-900 font-bold rounded-lg hover:bg-yellow-500 transition-colors duration-200"
+						>
+							Learn More
+						</button>
+						<button
+							onClick={() => setIsSidePanelOpen(true)}
+							className="px-8 py-3 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition-colors duration-200"
+						>
+							Open Menu
+						</button>
+					</div>
 				</div>
 			</header>
 			<section id="about" className="py-16 bg-gray-800">
@@ -21,6 +69,54 @@ const LandingPage = () => {
 				<p className="mb-2">Email: info@zmotors.com | Phone: (123) 456-7890</p>
 				<p className="text-gray-400">&copy; {new Date().getFullYear()} Zmotors. All rights reserved.</p>
 			</footer>
+
+			{/* Side Panel */}
+			<SidePanel
+				isOpen={isSidePanelOpen}
+				onClose={() => setIsSidePanelOpen(false)}
+				title="Navigation Menu"
+			>
+				<nav className="space-y-4">
+					<a href="#home" className="block text-lg font-semibold hover:text-yellow-400 transition-colors">
+						Home
+					</a>
+					<a href="#about" className="block text-lg font-semibold hover:text-yellow-400 transition-colors">
+						About
+					</a>
+					<a href="#models" className="block text-lg font-semibold hover:text-yellow-400 transition-colors">
+						Models
+					</a>
+					<a href="#contact" className="block text-lg font-semibold hover:text-yellow-400 transition-colors">
+						Contact
+					</a>
+					<hr className="border-gray-600 my-4" />
+					<a href="#settings" className="block text-lg font-semibold hover:text-yellow-400 transition-colors">
+						Settings
+					</a>
+				</nav>
+			</SidePanel>
+
+			{/* Modal */}
+			<Modal
+				isOpen={isModalOpen}
+				onClose={() => setIsModalOpen(false)}
+				title="Welcome to Zmotors"
+				actions={modalActions}
+			>
+				<p className="text-gray-300 mb-4">
+					Discover the future of electric vehicles. Our cutting-edge technology and sustainable approach make us the leader in the automotive industry.
+				</p>
+				<p className="text-gray-300">
+					Ready to experience the next generation of driving?
+				</p>
+			</Modal>
+
+			{/* Bottom Navigation */}
+			<BottomNavigation
+				items={bottomNavItems}
+				activeItem={activeNavItem}
+				onItemClick={handleBottomNavClick}
+			/>
 		</div>
 	);
 };
