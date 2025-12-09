@@ -1,1 +1,72 @@
 @import "tailwindcss";
+
+/* Mobile and PWA optimizations */
+html {
+  height: 100%;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-touch-callout: none;
+}
+
+#root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Safe area insets for notched devices */
+@supports (padding: max(0px)) {
+  body {
+    padding-left: max(0px, env(safe-area-inset-left));
+    padding-right: max(0px, env(safe-area-inset-right));
+  }
+}
+
+/* Prevent unwanted zoom on input focus */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Improve button accessibility on mobile */
+button,
+a {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Prevent text selection issues on touch devices */
+input[type="text"],
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Performance optimization */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Viewport height fix for mobile browsers */
+body {
+  height: 100dvh;
+}
+
+#root {
+  height: 100dvh;
+}
